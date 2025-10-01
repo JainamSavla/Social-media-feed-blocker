@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Social Media Feed Blocker",
+  "version": "2.0",
+  "description": "Block distracting feeds across LinkedIn, YouTube, X/Twitter, Reddit, and Instagram",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "*://www.linkedin.com/*",
+    "*://www.youtube.com/*",
+    "*://m.youtube.com/*",
+    "*://twitter.com/*",
+    "*://x.com/*",
+    "*://mobile.twitter.com/*",
+    "*://mobile.x.com/*",
+    "*://www.reddit.com/*",
+    "*://old.reddit.com/*",
+    "*://new.reddit.com/*",
+    "*://www.instagram.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.linkedin.com/*",
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://twitter.com/*",
+        "*://x.com/*",
+        "*://mobile.twitter.com/*",
+        "*://mobile.x.com/*",
+        "*://www.reddit.com/*",
+        "*://old.reddit.com/*",
+        "*://new.reddit.com/*",
+        "*://www.instagram.com/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LinkedIn Feed Controller",
+    "default_icon": {
+      "16": "icon16.png"
+    }
+  }
+}
